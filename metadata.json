@@ -1,0 +1,6 @@
+{
+  "name": "EXIF Eraser WB",
+  "description": "Entferne KI-Flags und sensible Foto-Metadaten gezielt mit Vorschau und Batch-Verarbeitung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

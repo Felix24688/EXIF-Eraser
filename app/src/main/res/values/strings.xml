@@ -1,0 +1,147 @@
+<resources>
+    <string name="app_name">EXIF Eraser WB</string>
+    <string name="app_header_title">WOrLdBEReiser EXIF Eraser</string>
+    <string name="logo_worldbereiser_cd">WOrLdBEReiser Logo</string>
+    <string name="app_tagline">Metadaten gezielt bereinigen</string>
+
+    <!-- Empty state -->
+    <string name="empty_title">Privatsphäre auf einen Blick</string>
+    <string name="empty_subtitle">KI-Flag wird standardmäßig entfernt – alle übrigen Metadaten bleiben angehakt und sind einzeln abwählbar.</string>
+    <string name="empty_hero_cd">Illustration einer Kamera-Blende, die Metadaten-Tags sauber entfernt</string>
+    <string name="action_select_photos">Fotos auswählen</string>
+    <string name="action_select_files">Aus Dateien öffnen</string>
+    <string name="action_add_more">Hinzufügen</string>
+    <string name="action_clear_batch">Alle schließen</string>
+
+    <!-- Highlight points on empty state -->
+    <string name="feature_ai_title">KI-Flag standardmäßig abgewählt</string>
+    <string name="feature_ai_desc">IPTC DigitalSourceType, C2PA &amp; KI-Marker sitzen ganz oben.</string>
+    <string name="feature_batch_title">Batch-Verarbeitung</string>
+    <string name="feature_batch_desc">Mehrere Fotos gleichzeitig mit identischen Regeln bereinigen.</string>
+    <string name="feature_preview_title">Vorher-/Nachher-Vorschau</string>
+    <string name="feature_preview_desc">Prüfe jedes Foto und alle verbleibenden Tags vor dem Speichern.</string>
+
+    <!-- Batch strip & status -->
+    <string name="batch_counter_single">1 Foto geladen</string>
+    <string name="batch_counter_plural">%1$d Fotos im Batch</string>
+    <string name="batch_scope_banner">Auswahl gilt für alle %1$d Fotos im Batch</string>
+    <string name="action_preview">Vorschau</string>
+    <string name="action_remove_photo_cd">Foto aus dem Batch entfernen</string>
+    <string name="photo_thumbnail_cd">Vorschaubild von %1$s</string>
+
+    <!-- Presets -->
+    <string name="preset_label">Schnellauswahl:</string>
+    <string name="preset_ai_only">Standard (nur KI-Flag)</string>
+    <string name="preset_ai_and_gps">KI + Aufnahmeort</string>
+    <string name="preset_strip_all">Alle abwählen</string>
+    <string name="preset_keep_all">Alle behalten</string>
+
+    <!-- Legend -->
+    <string name="legend_hint">Haken gesetzt = bleibt erhalten  •  Haken entfernt = wird gelöscht</string>
+    <string name="status_keep">Bleibt</string>
+    <string name="status_remove">Wird entfernt</string>
+    <string name="status_partial">Teilweise</string>
+
+    <!-- AI Flag Top Card -->
+    <string name="ai_flag_title">KI-Flag (AI-Kennzeichnung)</string>
+    <string name="ai_flag_subtitle_detected">Erkannt in diesem Foto – standardmäßig zum Entfernen markiert</string>
+    <string name="ai_flag_subtitle_not_detected">Kein KI-Flag in diesem Foto erkannt – Schutzregel bleibt aktiv</string>
+    <string name="ai_flag_subtitle_batch_detected">In %1$d von %2$d Fotos erkannt – wird entfernt</string>
+    <string name="ai_flag_tag_iptc">IPTC DigitalSourceType</string>
+    <string name="ai_flag_tag_c2pa">C2PA / Content Credentials</string>
+    <string name="ai_flag_tag_generator">KI-Bearbeitungs- / Generator-Marker</string>
+    <string name="ai_flag_empty_value">Keine sichtbaren KI-Tags gefunden (XMP/C2PA wird trotzdem geprüft)</string>
+    <string name="ai_flag_checkbox_cd">KI-Flag behalten oder entfernen umschalten</string>
+
+    <!-- Metadata Categories -->
+    <string name="cat_location">Aufnahmeort (GPS)</string>
+    <string name="cat_location_desc">Koordinaten, Höhe &amp; Standortdaten</string>
+    <string name="cat_date">Datum &amp; Zeit</string>
+    <string name="cat_date_desc">Aufnahmezeitpunkt &amp; Zeitzone</string>
+    <string name="cat_camera">Kamera &amp; Objektiv</string>
+    <string name="cat_camera_desc">Gerätemodell, Hersteller &amp; Linse</string>
+    <string name="cat_exposure">Belichtung &amp; Aufnahme</string>
+    <string name="cat_exposure_desc">Blende, ISO, Verschlusszeit &amp; Brennweite</string>
+    <string name="cat_author">Software &amp; Autor</string>
+    <string name="cat_author_desc">Bearbeitungs-App, Urheber &amp; Kommentare</string>
+    <string name="cat_image">Bild &amp; Technik</string>
+    <string name="cat_image_desc">Ausrichtung, Farbraum &amp; Auflösung</string>
+    <string name="category_empty_hint">In diesem Foto nicht vorhanden</string>
+    <string name="category_checkbox_cd">Kategorie %1$s umschalten</string>
+    <string name="category_expand_cd">Kategorie %1$s auf- oder zuklappen</string>
+    <string name="tag_checkbox_cd">Metadatum %1$s umschalten</string>
+
+    <!-- Primary Export CTA -->
+    <string name="action_clean_single">Foto bereinigen &amp; speichern</string>
+    <string name="action_clean_batch">%1$d Fotos bereinigen &amp; speichern</string>
+    <string name="action_cleaning_progress">Bereinige Foto %1$d von %2$d…</string>
+    <string name="summary_bar_removing">%1$d Markierungen werden entfernt</string>
+    <string name="summary_bar_keeping_all">Alle Metadaten bleiben erhalten</string>
+
+    <!-- Preview Screen / Sheet -->
+    <string name="preview_title">Vorschau &amp; Metadaten-Vergleich</string>
+    <string name="preview_close_cd">Vorschau schließen</string>
+    <string name="preview_tab_diff">Vorher / Nachher</string>
+    <string name="preview_tab_after">Verbleibend</string>
+    <string name="preview_tab_removed">Wird entfernt</string>
+    <string name="preview_zoom_hint">Doppeltippen oder aufziehen zum Zoomen</string>
+    <string name="preview_badge_clean">KI-Flag wird entfernt</string>
+    <string name="preview_badge_kept_ai">KI-Flag bleibt erhalten</string>
+    <string name="preview_nothing_removed">Keine Metadaten zum Entfernen markiert.</string>
+    <string name="preview_nothing_kept">Alle entfernbaren Metadaten werden gelöscht.</string>
+    <string name="preview_original_label">Original</string>
+    <string name="preview_result_label">Nach Bereinigung</string>
+    <string name="preview_tags_count">%1$d Tags</string>
+    <string name="preview_prev_cd">Vorheriges Foto</string>
+    <string name="preview_next_cd">Nächstes Foto</string>
+
+    <!-- Result Sheet / Banner -->
+    <string name="result_title_single">Foto erfolgreich bereinigt</string>
+    <string name="result_title_batch">%1$d von %2$d Fotos bereinigt</string>
+    <string name="result_saved_location_dynamic">Gespeichert in: %1$s</string>
+    <string name="result_stat_removed_tags">Entfernte Einträge</string>
+    <string name="result_stat_ai_flags">KI-Flags bereinigt</string>
+    <string name="result_stat_kept_tags">Behaltene Einträge</string>
+    <string name="action_share_cleaned">Bereinigte Fotos teilen</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_pick_new">Neue Fotos wählen</string>
+
+    <!-- Settings Menu & Output Folder -->
+    <string name="settings_open_cd">Menü &amp; Speicherort-Einstellungen öffnen</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_folder_section_title">Standard-Speicherordner</string>
+    <string name="settings_folder_not_set">Kein Standard-Ordner festgelegt – vor jedem Speichern wird gefragt.</string>
+    <string name="settings_folder_set_label">Aktiv: %1$s</string>
+    <string name="settings_action_choose_folder">Standard-Ordner auswählen</string>
+    <string name="settings_action_change_folder">Ordner ändern</string>
+    <string name="settings_action_clear_folder">Zurücksetzen (immer fragen)</string>
+    <string name="settings_naming_title">Dateinamen-Schema</string>
+    <string name="settings_naming_example">Originalname_EXIF-WB.jpg</string>
+    <string name="settings_naming_desc">Alle bereinigten Fotos behalten ihren ursprünglichen Namen mit dem Zusatz „_EXIF-WB“.</string>
+    <string name="settings_timestamp_title">Original-Zeitstempel übernehmen</string>
+    <string name="settings_timestamp_desc">Behält das Originaldatum für die Galerie-Sortierung (Camera Roll) bei, damit Fotos chronologisch einsortiert bleiben.</string>
+
+    <!-- Folder Prompt Dialog (when no default folder is set) -->
+    <string name="folder_prompt_title">Speicherort wählen</string>
+    <string name="folder_prompt_message">Es ist noch kein Standard-Ordner festgelegt. Wähle einen Zielordner für die bereinigten Fotos aus.</string>
+    <string name="folder_prompt_remember">Diesen Ordner als Standard merken</string>
+    <string name="folder_prompt_pick_action">Ordner auswählen &amp; speichern</string>
+    <string name="folder_prompt_gallery_action">In Galerie (Bilder/EXIF Eraser) speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <!-- Delete Originals Confirmation Dialog -->
+    <string name="delete_original_title_single">Originalbild löschen?</string>
+    <string name="delete_original_title_batch">%1$d Originalbilder löschen?</string>
+    <string name="delete_original_message_single">Die bereinigte Kopie wurde erfolgreich erstellt. Möchtest du das Originalbild jetzt löschen?</string>
+    <string name="delete_original_message_batch">Alle %1$d bereinigten Kopien wurden erfolgreich erstellt. Möchtest du die Originalbilder jetzt löschen?</string>
+    <string name="action_delete_original_single">Original löschen</string>
+    <string name="action_delete_original_batch">Originale löschen</string>
+    <string name="action_keep_original_single">Original behalten</string>
+    <string name="action_keep_original_batch">Originale behalten</string>
+
+    <!-- Loading & Error -->
+    <string name="loading_metadata">Metadaten werden analysiert…</string>
+    <string name="error_reading_photo">Foto konnte nicht gelesen werden.</string>
+    <string name="error_saving_photo">Fehler beim Speichern einiger Fotos.</string>
+    <string name="snackbar_added_photos">%1$d Foto(s) hinzugefügt</string>
+</resources>
