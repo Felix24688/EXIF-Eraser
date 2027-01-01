@@ -34,17 +34,37 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0"
 
-      - name: Decode release keystore
+      # Signing: use the real upload key when all three secrets are set.
+      # Otherwise generate a throwaway CI keystore so an installable APK
+      # is still produced. Note: switching signatures later requires
+      # uninstalling the old APK once before installing the new one.
+      - name: Prepare release keystore
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "${RUNNER_TEMP}/upload-key.jks"
+          set -euo pipefail
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "${RUNNER_TEMP}/upload-key.jks"
+            echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "Signing with the real upload key from secrets."
+          else
+            echo "::warning::Signing secrets incomplete (need ANDROID_KEYSTORE_BASE64, STORE_PASSWORD, KEY_PASSWORD). Generating a throwaway CI keystore; set the secrets for a stable signature."
+            keytool -genkeypair -v \
+              -keystore "${RUNNER_TEMP}/upload-key.jks" \
+              -alias upload \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass ci-throwaway -keypass ci-throwaway \
+              -dname "CN=EXIF Eraser WB CI, O=Felix24688, C=DE"
+            echo "STORE_PASSWORD=ci-throwaway" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=ci-throwaway" >> "$GITHUB_ENV"
+          fi
 
       - name: Build signed Release APK
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/upload-key.jks
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x ./gradlew
           ./gradlew assembleRelease --no-daemon
